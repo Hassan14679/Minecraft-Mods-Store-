@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Mod": {
+      "title": "Mod",
+      "description": "A Minecraft mod entry",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Mod title" },
+        "description": { "type": "string", "description": "Mod description (Markdown)" },
+        "version": { "type": "string", "description": "Minecraft version (e.g., 1.20.1)" },
+        "loader": { "type": "string", "enum": ["Forge", "Fabric", "Quilt", "NeoForge"], "description": "Mod loader" },
+        "category": { "type": "string", "description": "Primary category" },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "List of image URLs" },
+        "downloadLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        },
+        "authorId": { "type": "string", "description": "UID of the uploader" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "ratingCount": { "type": "number", "default": 0 },
+        "ratingSum": { "type": "number", "default": 0 }
+      },
+      "required": ["title", "description", "version", "loader", "authorId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A user comment on a mod",
+      "type": "object",
+      "properties": {
+        "modId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["modId", "userId", "content", "createdAt"]
+    },
+    "User": {
+      "title": "UserProfile",
+      "description": "User specific data and preferences",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"], "default": "user" },
+        "favorites": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "Share": {
+      "title": "Share",
+      "description": "A shared link with metadata for telegram previews",
+      "type": "object",
+      "properties": {
+        "directLink": { "type": "string", "description": "The target URL" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["directLink", "createdAt"]
+    }
+  },
+  "firestore": {
+    "mods": { "schema": "Mod", "description": "Collection of available mods" },
+    "comments": { "schema": "Comment", "description": "Comments on any mod" },
+    "users": { "schema": "User", "description": "Public user profiles and roles" },
+    "shares": { "schema": "Share", "description": "Shared metadata for links" }
+  }
+}

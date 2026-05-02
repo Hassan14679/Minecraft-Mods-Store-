@@ -1,0 +1,25 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /avatars/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    match /images/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null; // Admins are checked by path/email in production but for demo we allow signed in
+    }
+
+    match /mods/{allPaths=**} {
+       allow read: if true;
+       allow write: if request.auth != null;
+    }
+
+    // Fallback
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
